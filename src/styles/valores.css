@@ -1,0 +1,73 @@
+/* Valores e horários do rodízio: seção amarela entre a casa e o rodapé, com o rasgo de papel no topo.
+   Duas fichas (Mais Burguinho em carvão, Mais Pizzinha em pão) e três extras (crianças, grupos, pagamento).
+   Sem movimento: é a parte que a pessoa lê com calma. */
+.valores {
+  --foco: var(--carvao);
+  position: relative; z-index: 3;
+  padding: clamp(72px, 8vw, 116px) 0 clamp(96px, 10vw, 140px);
+  background: var(--cheddar); color: var(--carvao);
+}
+.valores__rasgo { z-index: 4; color: var(--cheddar); }
+.valores__tela { width: min(100% - 48px, 1180px); margin-inline: auto; }
+
+.valores__topo { max-width: 760px; margin: 0 auto clamp(36px, 4vw, 56px); text-align: center; }
+.valores__mao { margin-bottom: -6px; font-family: var(--fonte-mao); font-size: clamp(34px, 3.6vw, 48px); line-height: 1; rotate: -3deg; color: var(--tomate); }
+.valores__titulo {
+  font-weight: 800; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.02; letter-spacing: -.03em; text-wrap: balance;
+  font-variation-settings: 'opsz' 96, 'wdth' 90;
+}
+.valores__intro { margin-top: 16px; font-size: clamp(16px, 1.4vw, 18px); line-height: 1.5; text-wrap: pretty; }
+
+.valores__lojas { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 28px); align-items: start; }
+
+.loja { padding: clamp(22px, 2.4vw, 34px); border-radius: 28px 34px 22px 30px / 30px 26px 32px 24px; }
+.loja--burguinho { background: var(--carvao); color: var(--pao); rotate: -.8deg; box-shadow: 10px 12px 0 var(--tomate); }
+.loja--pizzinha { background: var(--branco); color: var(--carvao); rotate: .9deg; box-shadow: 10px 12px 0 var(--carvao); }
+
+.loja__cabeca { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.loja__selo { flex: none; width: 84px; height: auto; color: var(--cheddar); }
+.loja--pizzinha .loja__selo { width: 54px; color: var(--tomate); }
+.loja__nome { font-weight: 800; font-size: clamp(26px, 2.6vw, 34px); line-height: 1; letter-spacing: -.02em; font-variation-settings: 'opsz' 96, 'wdth' 88; }
+.loja__inclui { margin-top: 6px; font-size: 15px; opacity: .8; }
+
+.loja__tabela { width: 100%; border-collapse: collapse; font-size: 16px; }
+.loja__tabela tr { border-top: 1px dashed color-mix(in srgb, currentColor 30%, transparent); }
+.loja__tabela th, .loja__tabela td { padding: 13px 0; text-align: left; vertical-align: middle; }
+.loja__tabela th { font-weight: 700; padding-right: 12px; }
+.loja__tabela td { white-space: nowrap; padding-right: 12px; opacity: .85; }
+.loja__tabela .loja__preco { padding-right: 0; text-align: right; font-weight: 800; font-size: clamp(19px, 1.7vw, 22px); opacity: 1; font-variant-numeric: tabular-nums; }
+.loja--burguinho .loja__preco { color: var(--cheddar); }
+.loja__promo th, .loja__promo .loja__preco { color: var(--tomate-claro); }
+.loja--pizzinha .loja__promo th, .loja--pizzinha .loja__promo .loja__preco { color: var(--tomate); }
+.loja__tag {
+  display: inline-block; margin-left: 6px; padding: 3px 9px 2px; border-radius: 1.1em 1.2em .6em .7em;
+  background: var(--tomate); color: var(--branco); font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; vertical-align: 2px;
+}
+.loja__nota { margin-top: 14px; font-size: 14px; line-height: 1.45; opacity: .78; }
+
+.valores__extras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: clamp(40px, 4.4vw, 60px); }
+.extra { padding: 22px 24px 24px; border-radius: 24px 28px 20px 26px; background: color-mix(in srgb, var(--branco) 55%, transparent); box-shadow: inset 0 0 0 2px var(--carvao); }
+.extra__titulo { margin-bottom: 10px; font-weight: 800; font-size: 22px; letter-spacing: -.01em; font-variation-settings: 'opsz' 96, 'wdth' 90; }
+.extra p { font-size: 16px; line-height: 1.45; }
+.extra__lista { display: grid; gap: 6px; }
+.extra__lista div { display: flex; justify-content: space-between; gap: 12px; font-size: 16px; }
+.extra__lista dt { font-weight: 600; }
+.extra__lista dd { font-weight: 800; white-space: nowrap; }
+.valores__botao { margin-top: 16px; }
+@media (hover: hover) { .valores__botao:hover { background: var(--tomate); color: var(--branco); } }
+
+@media (max-width: 900px) {
+  .valores__lojas, .valores__extras { grid-template-columns: minmax(0, 1fr); }
+  .loja--burguinho, .loja--pizzinha { rotate: 0deg; box-shadow: 6px 8px 0 var(--tomate); }
+  .loja--pizzinha { box-shadow: 6px 8px 0 var(--carvao); }
+}
+@media (max-width: 520px) {
+  .valores__tela { width: calc(100% - 32px); }
+  .loja__selo { width: 64px; }
+  .loja__tabela { font-size: 15px; }
+  /* o horário desce para baixo do dia, para o preço caber na linha */
+  .loja--burguinho .loja__tabela tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 11px 0; }
+  .loja--burguinho .loja__tabela th, .loja--burguinho .loja__tabela td { padding: 0; }
+  .loja--burguinho .loja__tabela td:not(.loja__preco) { grid-row: 2; font-size: 14px; }
+  .loja--burguinho .loja__tabela .loja__preco { grid-row: 1 / 3; grid-column: 2; align-self: center; }
+}
